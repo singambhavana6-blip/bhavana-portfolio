@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Bhavana — B.Tech CSE-AIML student at Kuppam Engineering College and aspiring software engineer focused on programming, AI, Machine Learning, and software development.">
+  <meta name="author" content="Bhavana">
+  <meta name="theme-color" content="#06060f">
+  <title>Bhavana | B.Tech CSE-AIML Portfolio</title>
+
+  <!-- Prevent theme flash by applying saved preference before CSS renders -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('bhavana-portfolio-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+      } catch (error) {
+        // localStorage may be unavailable in restricted browsing contexts
+      }
+    })();
+  </script>
+
+  <!-- Typography: Space Grotesk (display), Plus Jakarta Sans (body), JetBrains Mono (labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Accessibility Skip Link -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Ambient Background Layers (pure CSS gradients & subtle grid) -->
+  <div class="bg-effects" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb bg-orb--purple"></div>
+    <div class="bg-orb bg-orb--violet"></div>
+    <div class="bg-orb bg-orb--blue"></div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand" aria-label="Bhavana - Back to home">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span class="brand-name">Bhavana<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link active" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#education">Education</a></li>
+          <!-- Uncomment these links once Internship and Certifications sections are populated -->
+          <!-- <li><a class="nav-link" href="#internship">Internship</a></li> -->
+          <!-- <li><a class="nav-link" href="#certifications">Certifications</a></li> -->
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Theme Toggle Button -->
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to light theme"
+          aria-pressed="false"
+          title="Toggle light/dark theme"
+        >
+          <!-- Sun Icon (shown in dark mode to switch to light) -->
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode to switch to dark) -->
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Section 1: Home / Hero -->
+    <section class="hero section" id="home" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Aspiring Software Engineer</span>
+          </p>
+
+          <h1 class="hero-title" id="hero-heading">
+            Hello, I'm <span class="gradient-text">Bhavana</span>.
+          </h1>
+
+          <p class="hero-subtitle">B.Tech CSE-AIML Student</p>
+
+          <p class="hero-description">
+            Passionate about programming, Artificial Intelligence, Machine Learning, and
+            software development. I enjoy exploring how intelligent technologies and clean
+            backend systems work together to solve practical problems.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>View Projects</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+
+            <a
+              href="assets/resume.pdf"
+              download="Bhavana-Resume.pdf"
+              class="btn btn-secondary"
+              id="download-resume-btn"
+            >
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+          </div>
+
+          <div class="hero-socials" aria-label="Social profiles">
+            <a
+              href="https://www.linkedin.com/in/bhavana-singam-124a0a381"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-pill"
+              aria-label="Visit Bhavana's LinkedIn profile (opens in a new tab)"
+            >
+              <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"></path>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a
+              href="https://github.com/singambhavana6-blip"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-pill"
+              aria-label="Visit Bhavana's GitHub profile (opens in a new tab)"
+            >
+              <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"></path>
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Profile Visual Card with Initials Fallback -->
+        <div class="hero-visual reveal" style="--reveal-delay: 120ms">
+          <div class="profile-stage">
+            <div class="profile-glow" aria-hidden="true"></div>
+            <div class="profile-ring" aria-hidden="true"></div>
+
+            <div class="profile-frame glass-card" id="profile-frame">
+              <img
+                src="assets/profile.jpg"
+                alt="Portrait photo of Bhavana"
+                class="profile-photo"
+                id="profile-photo"
+                width="360"
+                height="360"
+              >
+              <div class="profile-fallback" id="profile-fallback" role="img" aria-label="Bhavana initials avatar">
+                <span class="fallback-letter">B</span>
+                <span class="fallback-caption">Bhavana</span>
+              </div>
+            </div>
+
+            <!-- Factual Floating Badges -->
+            <div class="float-chip float-chip--top glass-card" aria-hidden="true">
+              <span class="chip-label">Specialization</span>
+              <span class="chip-value">CSE-AIML</span>
+            </div>
+
+            <div class="float-chip float-chip--bottom glass-card" aria-hidden="true">
+              <span class="chip-label">Location</span>
+              <span class="chip-value">Kuppam, India</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About Me section">
+        <span class="scroll-mouse" aria-hidden="true">
+          <span class="scroll-wheel"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- Section 2: About Me -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">01 / Profile</span>
+          <h2 class="section-title" id="about-heading">About <span class="gradient-text">Me</span></h2>
+          <p class="section-subtitle">
+            Building strong foundations in computer science, artificial intelligence, and modern software engineering.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy glass-card reveal">
+            <p class="about-lead">
+              I am a Bachelor of Technology (B.Tech) student specializing in
+              Computer Science and Engineering – Artificial Intelligence and Machine Learning
+              (CSE-AIML) at <strong>Kuppam Engineering College</strong>.
+            </p>
+            <p>
+              My core interests span programming, Python development, Artificial Intelligence,
+              Machine Learning, problem-solving, and software development. I enjoy breaking down
+              complex challenges into structured logic and learning how intelligent models
+              integrate with reliable APIs and clean user interfaces.
+            </p>
+            <p>
+              Through hands-on academic and personal projects, I am steadily sharpening my
+              skills across full software workflows — from writing core Python logic and
+              REST APIs to designing responsive web interfaces and version-controlling code
+              with Git and GitHub.
+            </p>
+
+            <div class="focus-tags" aria-label="Core areas of interest">
+              <span class="focus-tag">Programming</span>
+              <span class="focus-tag">Python</span>
+              <span class="focus-tag">Artificial Intelligence</span>
+              <span class="focus-tag">Machine Learning</span>
+              <span class="focus-tag">Problem Solving</span>
+              <span class="focus-tag">Software Development</span>
+            </div>
+          </div>
+
+          <aside class="profile-snapshot glass-card reveal" style="--reveal-delay: 100ms" aria-label="Academic summary">
+            <h3 class="snapshot-title">Quick Details</h3>
+            <dl class="snapshot-list">
+              <div class="snapshot-item">
+                <dt>Name</dt>
+                <dd>Bhavana</dd>
+              </div>
+              <div class="snapshot-item">
+                <dt>Course</dt>
+                <dd>Bachelor of Technology (B.Tech)</dd>
+              </div>
+              <div class="snapshot-item">
+                <dt>Branch</dt>
+                <dd>CSE – Artificial Intelligence &amp; Machine Learning</dd>
+              </div>
+              <div class="snapshot-item">
+                <dt>College</dt>
+                <dd>Kuppam Engineering College</dd>
+              </div>
+              <div class="snapshot-item">
+                <dt>Location</dt>
+                <dd>Kuppam, Andhra Pradesh, India</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Skills -->
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">02 / Capabilities</span>
+          <h2 class="section-title" id="skills-heading">Technical <span class="gradient-text">Skills</span></h2>
+          <p class="section-subtitle">
+            Technologies, frameworks, and tools I work with across programming, backend systems, and AI.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Category 1: Programming Languages and Web Technologies -->
+          <article class="skill-card glass-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon-wrap skill-icon-wrap--purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-category">Programming Languages &amp; Web Technologies</h3>
+                <span class="skill-count">5 skills</span>
+              </div>
+            </div>
+            <ul class="skill-tags" aria-label="Programming Languages and Web Technologies">
+              <li class="skill-tag">HTML</li>
+              <li class="skill-tag">CSS</li>
+              <li class="skill-tag">JavaScript</li>
+              <li class="skill-tag">C Programming</li>
+              <li class="skill-tag">Python</li>
+            </ul>
+          </article>
+
+          <!-- Category 2: Backend and Database -->
+          <article class="skill-card glass-card reveal" style="--reveal-delay: 80ms">
+            <div class="skill-card-head">
+              <div class="skill-icon-wrap skill-icon-wrap--blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-category">Backend &amp; Database</h3>
+                <span class="skill-count">4 skills</span>
+              </div>
+            </div>
+            <ul class="skill-tags" aria-label="Backend and Database">
+              <li class="skill-tag">FastAPI</li>
+              <li class="skill-tag">SQL</li>
+              <li class="skill-tag">MySQL</li>
+              <li class="skill-tag">REST APIs</li>
+            </ul>
+          </article>
+
+          <!-- Category 3: AI and Machine Learning -->
+          <article class="skill-card glass-card reveal" style="--reveal-delay: 140ms">
+            <div class="skill-card-head">
+              <div class="skill-icon-wrap skill-icon-wrap--violet" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"></path>
+                  <path d="M6 12a6 6 0 0 0 12 0"></path>
+                  <line x1="12" y1="18" x2="12" y2="22"></line>
+                  <line x1="8" y1="22" x2="16" y2="22"></line>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-category">AI &amp; Machine Learning</h3>
+                <span class="skill-count">3 skills</span>
+              </div>
+            </div>
+            <ul class="skill-tags" aria-label="AI and Machine Learning">
+              <li class="skill-tag">Machine Learning</li>
+              <li class="skill-tag">Deep Learning</li>
+              <li class="skill-tag">TensorFlow</li>
+            </ul>
+          </article>
+
+          <!-- Category 4: Tools -->
+          <article class="skill-card glass-card reveal" style="--reveal-delay: 200ms">
+            <div class="skill-card-head">
+              <div class="skill-icon-wrap skill-icon-wrap--indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="skill-category">Tools</h3>
+                <span class="skill-count">2 skills</span>
+              </div>
+            </div>
+            <ul class="skill-tags" aria-label="Tools">
+              <li class="skill-tag">Git</li>
+              <li class="skill-tag">GitHub</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Projects -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">03 / Featured Work</span>
+          <h2 class="section-title" id="projects-heading">Selected <span class="gradient-text">Projects</span></h2>
+          <p class="section-subtitle">
+            Practical AI and backend applications designed around real-world usefulness.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card glass-card reveal">
+            <div class="project-visual project-visual--notes" aria-hidden="true">
+              <svg class="project-art" viewBox="0 0 420 200" fill="none">
+                <defs>
+                  <linearGradient id="notesGradA" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#a855f7" stop-opacity="0.45"></stop>
+                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.2"></stop>
+                  </linearGradient>
+                </defs>
+                <!-- Abstract Document & AI Spark Nodes -->
+                <rect x="44" y="34" width="136" height="132" rx="16" fill="url(#notesGradA)" stroke="#c4b5fd" stroke-opacity="0.35"></rect>
+                <rect x="66" y="60" width="64" height="8" rx="4" fill="#e9d5ff" fill-opacity="0.7"></rect>
+                <rect x="66" y="82" width="92" height="6" rx="3" fill="#c4b5fd" fill-opacity="0.45"></rect>
+                <rect x="66" y="98" width="84" height="6" rx="3" fill="#c4b5fd" fill-opacity="0.35"></rect>
+                <rect x="66" y="114" width="70" height="6" rx="3" fill="#c4b5fd" fill-opacity="0.3"></rect>
+                <rect x="66" y="136" width="44" height="10" rx="5" fill="#818cf8" fill-opacity="0.6"></rect>
+                <path d="M180 100 C220 100, 224 62, 260 62" stroke="#a855f7" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="4 4"></path>
+                <path d="M180 100 C220 100, 224 138, 260 138" stroke="#60a5fa" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="4 4"></path>
+                <circle cx="290" cy="62" r="22" fill="#7c3aed" fill-opacity="0.28" stroke="#a78bfa" stroke-opacity="0.55"></circle>
+                <path d="M290 50 L293 59 L302 62 L293 65 L290 74 L287 65 L278 62 L287 59 Z" fill="#e9d5ff"></path>
+                <rect x="262" y="116" width="114" height="44" rx="12" fill="#1e1b4b" fill-opacity="0.55" stroke="#60a5fa" stroke-opacity="0.4"></rect>
+                <rect x="278" y="130" width="82" height="6" rx="3" fill="#bfdbfe" fill-opacity="0.65"></rect>
+                <rect x="278" y="144" width="58" height="5" rx="2.5" fill="#93c5fd" fill-opacity="0.4"></rect>
+              </svg>
+              <span class="project-index">01</span>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title">AI-Powered Notes Generator</h3>
+              <p class="project-description">
+                An AI-based application designed to generate organized notes from information
+                using the Gemini API.
+              </p>
+
+              <ul class="tech-list" aria-label="Technologies used in AI-Powered Notes Generator">
+                <li class="tech-tag">Python</li>
+                <li class="tech-tag">Gemini API</li>
+              </ul>
+
+              <div class="project-footer">
+                <!--
+                  PLACEHOLDER REPOSITORY LINK:
+                  Replace data-repo-url="" with your real GitHub repository URL once uploaded,
+                  e.g. data-repo-url="https://github.com/singambhavana6-blip/ai-notes-generator"
+                -->
+                <button
+                  type="button"
+                  class="btn btn-outline project-repo-btn"
+                  data-repo-url=""
+                  data-project-name="AI-Powered Notes Generator"
+                  aria-describedby="repo-note-1"
+                >
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"></path>
+                  </svg>
+                  <span>GitHub</span>
+                  <span class="repo-badge">Link Soon</span>
+                </button>
+                <span class="sr-only" id="repo-note-1">Repository URL will be added once published.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card glass-card reveal" style="--reveal-delay: 120ms">
+            <div class="project-visual project-visual--resume" aria-hidden="true">
+              <svg class="project-art" viewBox="0 0 420 200" fill="none">
+                <defs>
+                  <linearGradient id="resumeGradA" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.42"></stop>
+                    <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.22"></stop>
+                  </linearGradient>
+                </defs>
+                <!-- Resume Card -->
+                <rect x="38" y="42" width="110" height="118" rx="14" fill="url(#resumeGradA)" stroke="#93c5fd" stroke-opacity="0.4"></rect>
+                <circle cx="72" cy="70" r="12" fill="#bfdbfe" fill-opacity="0.5"></circle>
+                <rect x="92" y="64" width="40" height="6" rx="3" fill="#dbeafe" fill-opacity="0.65"></rect>
+                <rect x="92" y="75" width="28" height="4" rx="2" fill="#93c5fd" fill-opacity="0.4"></rect>
+                <rect x="58" y="98" width="70" height="6" rx="3" fill="#c4b5fd" fill-opacity="0.45"></rect>
+                <rect x="58" y="114" width="60" height="6" rx="3" fill="#c4b5fd" fill-opacity="0.35"></rect>
+                <rect x="58" y="130" width="52" height="6" rx="3" fill="#c4b5fd" fill-opacity="0.3"></rect>
+
+                <!-- Matching Bridge -->
+                <circle cx="210" cy="100" r="24" fill="#6366f1" fill-opacity="0.28" stroke="#a5b4fc" stroke-opacity="0.6"></circle>
+                <path d="M198 100 L206 108 L223 91" stroke="#e0e7ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                <line x1="148" y1="100" x2="186" y2="100" stroke="#818cf8" stroke-width="2" stroke-dasharray="4 4"></line>
+                <line x1="234" y1="100" x2="272" y2="100" stroke="#a855f7" stroke-width="2" stroke-dasharray="4 4"></line>
+
+                <!-- Job Card -->
+                <rect x="272" y="42" width="110" height="118" rx="14" fill="#1e1b4b" fill-opacity="0.52" stroke="#c4b5fd" stroke-opacity="0.38"></rect>
+                <rect x="292" y="62" width="48" height="10" rx="5" fill="#a855f7" fill-opacity="0.55"></rect>
+                <rect x="292" y="86" width="70" height="6" rx="3" fill="#e9d5ff" fill-opacity="0.6"></rect>
+                <rect x="292" y="102" width="62" height="6" rx="3" fill="#c4b5fd" fill-opacity="0.4"></rect>
+                <rect x="292" y="118" width="68" height="6" rx="3" fill="#c4b5fd" fill-opacity="0.35"></rect>
+                <rect x="292" y="136" width="42" height="8" rx="4" fill="#60a5fa" fill-opacity="0.5"></rect>
+              </svg>
+              <span class="project-index">02</span>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title">AI-Based Resume and Job Matching System</h3>
+              <p class="project-description">
+                An AI-based system designed to compare resumes with job descriptions and help
+                identify relevant job opportunities.
+              </p>
+
+              <ul class="tech-list" aria-label="Technologies used in AI-Based Resume and Job Matching System">
+                <li class="tech-tag">Python</li>
+                <li class="tech-tag">FastAPI</li>
+                <li class="tech-tag">SQLAlchemy</li>
+                <li class="tech-tag">REST APIs</li>
+              </ul>
+
+              <div class="project-footer">
+                <!--
+                  PLACEHOLDER REPOSITORY LINK:
+                  Replace data-repo-url="" with your real GitHub repository URL once uploaded,
+                  e.g. data-repo-url="https://github.com/singambhavana6-blip/resume-job-matcher"
+                -->
+                <button
+                  type="button"
+                  class="btn btn-outline project-repo-btn"
+                  data-repo-url=""
+                  data-project-name="AI-Based Resume and Job Matching System"
+                  aria-describedby="repo-note-2"
+                >
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"></path>
+                  </svg>
+                  <span>GitHub</span>
+                  <span class="repo-badge">Link Soon</span>
+                </button>
+                <span class="sr-only" id="repo-note-2">Repository URL will be added once published.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Education -->
+    <section class="section" id="education" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">04 / Academic Journey</span>
+          <h2 class="section-title" id="education-heading">Edu<span class="gradient-text">cation</span></h2>
+          <p class="section-subtitle">
+            Academic foundation in Computer Science, Artificial Intelligence, and Machine Learning.
+          </p>
+        </div>
+
+        <ol class="timeline" aria-label="Education timeline">
+          <li class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true">
+              <span class="timeline-dot"></span>
+            </div>
+            <article class="timeline-card glass-card">
+              <div class="timeline-top">
+                <span class="timeline-badge">Currently Pursuing</span>
+                <span class="timeline-location">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  Kuppam, Andhra Pradesh, India
+                </span>
+              </div>
+
+              <h3 class="timeline-degree">Bachelor of Technology (B.Tech)</h3>
+              <p class="timeline-branch">
+                Computer Science and Engineering – Artificial Intelligence and Machine Learning
+              </p>
+              <p class="timeline-institution">Kuppam Engineering College</p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!--
+      Section 6: Internship (Hidden until real internship details are provided)
+      To display this section:
+      1. Remove the `hidden` attribute from the <section> tag below.
+      2. Replace the placeholder details inside the article template with real details.
+      3. Uncomment the Internship link in the navigation bar above.
+    -->
+    <section class="section" id="internship" aria-labelledby="internship-heading" hidden>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">05 / Experience</span>
+          <h2 class="section-title" id="internship-heading">Inter<span class="gradient-text">nship</span></h2>
+          <p class="section-subtitle">
+            Hands-on industry experience and practical learning.
+          </p>
+        </div>
+
+        <div class="experience-list">
+          <!--
+          <article class="experience-card glass-card reveal">
+            <div class="experience-header">
+              <div>
+                <h3 class="experience-role">Internship Role</h3>
+                <p class="experience-company">Company Name</p>
+              </div>
+              <span class="timeline-badge">Internship Duration</span>
+            </div>
+            <ul class="experience-responsibilities">
+              <li>Key responsibility 1</li>
+              <li>Key responsibility 2</li>
+            </ul>
+            <ul class="tech-list" aria-label="Skills learned">
+              <li class="tech-tag">Skill 1</li>
+              <li class="tech-tag">Skill 2</li>
+            </ul>
+          </article>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!--
+      Section 7: Certifications (Hidden until actual certificate details are provided)
+      To display this section:
+      1. Remove the `hidden` attribute from the <section> tag below.
+      2. Replace the placeholder details inside the article template with real certificates.
+      3. Uncomment the Certifications link in the navigation bar above.
+    -->
+    <section class="section" id="certifications" aria-labelledby="certifications-heading" hidden>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">06 / Credentials</span>
+          <h2 class="section-title" id="certifications-heading">Certifi<span class="gradient-text">cations</span></h2>
+          <p class="section-subtitle">
+            Verified courses and learning milestones.
+          </p>
+        </div>
+
+        <div class="certifications-grid">
+          <!--
+          <article class="cert-card glass-card reveal">
+            <div class="cert-meta">
+              <span class="cert-org">Issuing Organization</span>
+              <span class="cert-year">Year</span>
+            </div>
+            <h3 class="cert-title">Certificate Title</h3>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <span>View Certificate</span>
+            </a>
+          </article>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Contact Me -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">05 / Get In Touch</span>
+          <h2 class="section-title" id="contact-heading">Contact <span class="gradient-text">Me</span></h2>
+          <p class="section-subtitle">
+            Open to connecting with developers, mentors, recruiters, and fellow learners.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Direct Contact Details -->
+          <div class="contact-info reveal">
+            <p class="contact-intro">
+              Feel free to reach out through email, connect on LinkedIn, explore my GitHub,
+              or compose a message using the form. Submitting the form opens your default
+              email application with your message prefilled.
+            </p>
+
+            <ul class="contact-cards" aria-label="Direct contact links">
+              <li class="contact-card glass-card">
+                <a href="mailto:singambhavana6@gmail.com" class="contact-card-link">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                  </span>
+                  <span class="contact-details">
+                    <span class="contact-label">Email</span>
+                    <span class="contact-value">singambhavana6@gmail.com</span>
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  id="copy-email-btn"
+                  data-copy="singambhavana6@gmail.com"
+                  aria-label="Copy email address"
+                  title="Copy email address"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </li>
+
+              <li class="contact-card glass-card">
+                <a
+                  href="https://www.linkedin.com/in/bhavana-singam-124a0a381"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-card-link"
+                >
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"></path>
+                    </svg>
+                  </span>
+                  <span class="contact-details">
+                    <span class="contact-label">LinkedIn</span>
+                    <span class="contact-value">bhavana-singam-124a0a381</span>
+                  </span>
+                </a>
+              </li>
+
+              <li class="contact-card glass-card">
+                <a
+                  href="https://github.com/singambhavana6-blip"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-card-link"
+                >
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"></path>
+                    </svg>
+                  </span>
+                  <span class="contact-details">
+                    <span class="contact-label">GitHub</span>
+                    <span class="contact-value">github.com/singambhavana6-blip</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Validated Contact Form (opens mailto client) -->
+          <form class="contact-form glass-card reveal" id="contact-form" novalidate style="--reveal-delay: 100ms">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="visitor-name">Your Name <span class="required" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="visitor-name"
+                  name="name"
+                  placeholder="Enter your name"
+                  autocomplete="name"
+                  required
+                  aria-describedby="name-error"
+                >
+                <span class="field-error" id="name-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="visitor-email">Your Email <span class="required" aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="visitor-email"
+                  name="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                  aria-describedby="email-error"
+                >
+                <span class="field-error" id="email-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="visitor-subject">Subject <span class="required" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="visitor-subject"
+                name="subject"
+                placeholder="What would you like to discuss?"
+                required
+                aria-describedby="subject-error"
+              >
+              <span class="field-error" id="subject-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="visitor-message">Message <span class="required" aria-hidden="true">*</span></label>
+              <textarea
+                id="visitor-message"
+                name="message"
+                rows="5"
+                placeholder="Write your message here..."
+                required
+                aria-describedby="message-error"
+              ></textarea>
+              <span class="field-error" id="message-error" role="alert"></span>
+            </div>
+
+            <p class="form-note">
+              Submitting this form opens your default email app with these details prefilled so you can review and send the email yourself.
+            </p>
+
+            <button type="submit" class="btn btn-primary btn-submit">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+              <span>Open in Email App</span>
+            </button>
+
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="brand" aria-label="Bhavana - Back to top">
+          <span class="brand-mark" aria-hidden="true">B</span>
+          <span class="brand-name">Bhavana<span class="brand-dot">.</span></span>
+        </a>
+        <p class="footer-tagline">B.Tech Student · CSE-AIML · Kuppam Engineering College</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="mailto:singambhavana6@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/bhavana-singam-124a0a381" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/singambhavana6-blip" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+
+      <p class="footer-copy">
+        &copy; <span id="current-year"></span> Bhavana. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button
+    type="button"
+    class="back-to-top"
+    id="back-to-top"
+    aria-label="Back to top"
+    title="Back to top"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <!-- Accessible Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
